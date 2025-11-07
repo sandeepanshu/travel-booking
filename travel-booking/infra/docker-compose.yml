@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_DATABASE: travel
+    ports: ['3306:3306']
+    volumes:
+      - ./mysql/data:/var/lib/mysql
+      - ./mysql/migrations:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:7
+    ports: ['6379:6379']
+
+  backend:
+    build: ../backend
+    environment:
+      - DATABASE_HOST=mysql
+      - DATABASE_PORT=3306
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=rootpw
+      - DATABASE_NAME=travel
+      - REDIS_URL=redis://redis:6379
+      - RZP_KEY=rzp_test_key
+      - RZP_SECRET=rzp_test_secret
+    ports:
+      - '4000:4000'
+    depends_on: ['mysql','redis']
+
+  frontend:
+    build: ../frontend
+    environment:
+      - VITE_API_BASE=http://localhost:4000/api
+      - VITE_RZP_KEY=rzp_test_key
+    ports:
+      - '5173:5173'
+    depends_on: ['backend']
