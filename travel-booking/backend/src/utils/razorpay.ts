@@ -4,6 +4,6 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 export const razor = new Razorpay({
-  key_id: process.env.RZP_KEY!,
-  key_secret: process.env.RZP_SECRET!
+  key_id: process.env.RAZORPAY_KEY_ID!,
+  key_secret: process.env.RAZORPAY_KEY_SECRET!
 });
