@@ -1,24 +1,27 @@
-import React from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
-import Home from './pages/Home';
-import FlightSearch from './pages/FlightSearch';
-import BookingPage from './pages/BookingPage';
-import AdminDashboard from './admin/AdminDashboard';
+import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import FlightSearch from "./pages/FlightSearch";
+import BookingPage from "./pages/BookingPage";
+import AdminDashboard from "./admin/AdminDashboard";
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import Profile from "./pages/Profile";
 
-export default function App(){
+export default function App() {
   return (
-    <div>
-      <nav style={{ padding: 12, display: 'flex', gap: 8 }}>
-        <Link to="/">Home</Link>
-        <Link to="/flights">Flights</Link>
-        <Link to="/admin">Admin</Link>
-      </nav>
+    <div className="app">
       <Routes>
-        <Route path="/" element={<Home/>} />
-        <Route path="/flights" element={<FlightSearch/>} />
-        <Route path="/booking/:id" element={<BookingPage/>} />
-        <Route path="/admin" element={<AdminDashboard/>} />
+        <Route path="/" element={<Home />} />
+        <Route path="/flights" element={<FlightSearch />} />
+        <Route path="/booking/:id" element={<BookingPage />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/profile" element={<Profile />} />
+        {/* Add a catch-all route for 404 */}
+        <Route path="*" element={<Home />} />
       </Routes>
     </div>
-  )
+  );
 }

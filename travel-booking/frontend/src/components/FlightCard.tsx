@@ -1,5 +1,5 @@
-import React from 'react';
-import { Card, Button } from 'antd';
+import React from "react";
+import { Card, Button } from "antd";
 
 interface FlightCardProps {
   flight: any;
@@ -10,13 +10,21 @@ export default function FlightCard({ flight, onBook }: FlightCardProps) {
   return (
     <Card
       title={`${flight.airline} ${flight.flightNumber}`}
-      extra={<span>{flight.price.total} {flight.price.currency}</span>}
+      extra={
+        <span>
+          {flight.price.total} {flight.price.currency}
+        </span>
+      }
       style={{ marginBottom: 16 }}
     >
-      <p>From: {flight.origin} | To: {flight.destination}</p>
+      <p>
+        From: {flight.origin} | To: {flight.destination}
+      </p>
       <p>Departure: {flight.departure}</p>
       <p>Arrival: {flight.arrival}</p>
-      <Button type="primary" onClick={onBook}>Book Now</Button>
+      <Button type="primary" onClick={onBook}>
+        Book Now
+      </Button>
     </Card>
   );
 }

@@ -14,7 +14,7 @@ export const AppDataSource = new DataSource({
   username: process.env.DB_USER || "root",
   password: process.env.DB_PASSWORD || "rootpw",
   database: process.env.DATABASE_NAME || "travel_booking",
-  synchronize: false,
+  synchronize: true,
   logging: false,
   entities: [User, Booking, Payment],
 });

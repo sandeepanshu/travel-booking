@@ -1,6 +1,6 @@
-import React from 'react';
-import { Form, Button, Card } from 'antd';
-import PassengerForm from './PassengerForm';
+import React from "react";
+import { Form, Button, Card } from "antd";
+import PassengerForm from "./PassengerForm";
 
 interface Props {
   passengersCount: number;
@@ -16,7 +16,9 @@ export default function BookingForm({ passengersCount, onFinish }: Props) {
         </Card>
       ))}
       <Form.Item>
-        <Button type="primary" htmlType="submit">Continue to Payment</Button>
+        <Button type="primary" htmlType="submit">
+          Continue to Payment
+        </Button>
       </Form.Item>
     </Form>
   );

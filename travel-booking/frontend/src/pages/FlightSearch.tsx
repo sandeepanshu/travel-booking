@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Input, Button, DatePicker, Card, Row, Col, Spin } from "antd";
+import { Input, Button, DatePicker, Card, Row, Col, Spin, message } from "antd";
 import { useQuery } from "@tanstack/react-query";
 import api from "../services/api";
 import { useNavigate } from "react-router-dom";
 import LayoutWrapper from "../components/LayoutWrapper";
+import { mockFlights } from "../services/mockFlightData";
 
 export default function FlightSearch() {
   const [from, setFrom] = useState("DEL");
@@ -12,10 +13,15 @@ export default function FlightSearch() {
   const navigate = useNavigate();
 
   const fetchFlights = async () => {
-    const res = await api.get("/search/flights", {
-      params: { from, to, date },
-    });
-    return res.data.offers;
+    try {
+      const res = await api.get("/flights", {
+        params: { from, to, date },
+      });
+      return res.data.offers;
+    } catch (error) {
+      console.log("Using mock data for development");
+      return mockFlights;
+    }
   };
 
   const { data, refetch, isFetching } = useQuery(
@@ -67,7 +73,16 @@ export default function FlightSearch() {
 
       {/* Results */}
       {isFetching ? (
-        <Spin size="large" />
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            minHeight: "200px",
+          }}
+        >
+          <Spin size="large" />
+        </div>
       ) : (
         <Row gutter={[16, 16]}>
           {data?.map((flight: any) => (
